@@ -10,7 +10,7 @@ class MainPage(BasePage):
         self.url = Urls.MAIN_PAGE
 
     def open(self):
-        self.driver.get(self.url)
+        self.get_url(self.url)
 
     def click_constructor(self):
         self.click_element(MainPageLocators.CONSTRUCTOR_BUTTON)
@@ -35,12 +35,12 @@ class MainPage(BasePage):
 
     def add_ingredient_to_order(self, ingredient_locator):
         ingredient = self.find_element(ingredient_locator)
-        self.driver.execute_script(
+        self.execute_script(
             "arguments[0].scrollIntoView();", ingredient
         )
         order_button = self.find_element(MainPageLocators.PLACE_ORDER_BUTTON)
 
-        actions = ActionChains(self.driver)
+        actions = self.get_action_chains()
         actions.click_and_hold(ingredient).move_to_element(order_button).release().perform()
 
     def click_place_order(self):

@@ -8,7 +8,7 @@ class OrderFeedPage(BasePage):
         self.url = Urls.ORDER_FEED_PAGE
 
     def open(self):
-        self.driver.get(self.url)
+        self.get_url(self.url)
 
     def get_total_orders_count(self):
         return int(self.get_text(OrderFeedLocators.TOTAL_ORDERS_COUNTER))
@@ -17,9 +17,15 @@ class OrderFeedPage(BasePage):
         return int(self.get_text(OrderFeedLocators.TODAY_ORDERS_COUNTER))
 
     def get_orders_in_progress(self):
-        elements = self.find_elements(OrderFeedLocators.ORDERS_IN_PROGRESS)
-        return [el.text.lstrip('0') for el in elements]
+        return self.get_text_and_strip_zeros(OrderFeedLocators.ORDERS_IN_PROGRESS)
 
     def is_order_in_progress(self, order_number):
         orders = self.get_orders_in_progress()
         return str(order_number) in orders
+
+    def wait_for_order_in_progress(self, order_number):
+        """Ожидание появления заказа в разделе 'В работе'"""
+        self.wait.until(
+            lambda _: str(order_number) in self.get_orders_in_progress(),
+            f"Order {order_number} did not appear in 'In Progress' section"
+        )

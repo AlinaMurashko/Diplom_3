@@ -8,7 +8,7 @@ class RegisterPage(BasePage):
         self.url = Urls.REGISTER_PAGE
 
     def open(self):
-        self.driver.get(self.url)
+        self.get_url(self.url)
 
     def register_user(self, name, email, password):
         self.open()

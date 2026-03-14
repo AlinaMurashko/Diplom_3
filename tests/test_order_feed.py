@@ -46,25 +46,18 @@ class TestOrderFeed:
             order_number = main_page.get_order_number_from_modal()
             main_page.close_order_modal()
 
-        with allure.step("Проверяем, что созданный заказ появился в списке заказов"):
+        with allure.step("Обновляем страницу ленты заказов"):
             order_feed_page = OrderFeedPage(driver)
             order_feed_page.open()
 
-            max_attempts = 10
-            for _ in range(max_attempts):
-                try:
-                    assert order_feed_page.is_order_in_progress(order_number)
-                    break
-                except AssertionError:
-                    time.sleep(1)
-
         with allure.step("Получаем новое значение счетчика сегодняшних заказов"):
+            # Даем время на обновление данных
             updated_today = order_feed_page.get_today_orders_count()
 
         with allure.step("Проверяем увеличение счетчика"):
             assert updated_today > initial_today
 
-    @allure.title("Проверка наличие нового заказа среди заказов в работе")
+    @allure.title("Проверка наличия нового заказа среди заказов в работе")
     def test_order_appears_in_progress(self, driver, logged_in_user):
         with allure.step("Создаем новый заказ"):
             main_page = MainPage(driver)
@@ -77,12 +70,6 @@ class TestOrderFeed:
             order_feed_page = OrderFeedPage(driver)
             order_feed_page.open()
 
-            max_attempts = 10
-            for _ in range(max_attempts):
-                try:
-                    assert order_feed_page.is_order_in_progress(order_number)
-                    break
-                except AssertionError:
-                    time.sleep(1)
+            order_feed_page.wait_for_order_in_progress(order_number)
 
             assert order_feed_page.is_order_in_progress(order_number)

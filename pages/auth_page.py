@@ -8,7 +8,7 @@ class AuthPage(BasePage):
         self.url = Urls.LOGIN_PAGE
 
     def open(self):
-        self.driver.get(self.url)
+        self.get_url(self.url)
 
     def login(self, email, password):
         self.open()
